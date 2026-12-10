@@ -13,6 +13,7 @@ python3 -m http.server      # then http://localhost:8000
 - `index.html`: the main page, for anyone. `projets.html`: every project, for developers.
   Each string appears twice, `lang="fr"` then `lang="en"`.
 - `contact.js`: e-mail, LinkedIn, CV, what I am looking for. Empty values are not shown.
+- `img/`: screenshots of public pages and of the workshop.
 - `computer.js`: the 3D desk and computer. `main.js`: camera, screen contents, JackOS.
 - `page.js`: language and contact details. `layout.css`: placement only.
 

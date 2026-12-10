@@ -10,9 +10,32 @@ main { background: var(--pico-background-color); position: relative; padding-blo
 section { max-width: 1100px; margin: 0 auto; padding: 5rem 1.5rem 1rem; }
 h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
 .lead { font-size: clamp(1.25rem, 2.4vw, 1.7rem); line-height: 1.5; max-width: 46rem; }
-.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.5rem; }
-.two article { margin: 0; }
-th { width: 13rem; vertical-align: top; }
+.prompt { font-family: "IBM Plex Mono", monospace; color: var(--pico-primary); margin-bottom: .75rem; }
+.big { font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: clamp(1.7rem, 4.4vw, 3.3rem); line-height: 1.25; color: var(--pico-h1-color); margin-bottom: 2rem; }
+.big mark { background: none; color: var(--pico-primary); padding: 0; }
+.facts { display: flex; flex-wrap: wrap; gap: 1.5rem 3.5rem; margin: 2.5rem 0; }
+.facts dt { color: var(--pico-muted-color); font-weight: 400; }
+.facts dd { margin: 0; font-size: 1.2rem; font-weight: 600; color: var(--pico-h1-color); }
+
+.work { display: grid; grid-template-columns: 1.35fr 1fr; gap: 3rem; align-items: center; background: none; box-shadow: none; padding: 0; margin: 3rem 0 5.5rem; }
+.work:nth-of-type(even) figure { order: 2; } .work:nth-of-type(even) { grid-template-columns: 1fr 1.35fr; }
+.work.solo { grid-template-columns: 1fr; margin-bottom: 2rem; } .work.solo > div { max-width: 46rem; }
+.work figure { margin: 0; } .work img { width: 100%; border-radius: var(--pico-border-radius); display: block; }
+.work figcaption { color: var(--pico-muted-color); padding-top: .6rem; }
+.work h3 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); margin-bottom: 1rem; }
+.work p { font-size: 1.1rem; } .kicker { color: var(--pico-muted-color); margin-bottom: .25rem; }
+.result { border-left: 3px solid var(--pico-primary); padding-left: 1rem; margin: 0; }
+
+.path { padding: 0; margin: 2rem 0 0; } .path li { list-style: none; display: grid; grid-template-columns: 14rem 1fr; gap: 1rem; padding: 1.75rem 0; margin: 0; border-top: 1px solid var(--pico-muted-border-color); }
+.when { font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 1.25rem; color: var(--pico-primary); margin: 0; }
+.path h3 { margin-bottom: .4rem; } .path div p { margin: 0; max-width: 42rem; }
+.cans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 2rem 3rem; margin-top: 2rem; }
+.cans h3 { font-size: 1.3rem; margin-bottom: .4rem; } .cans p { margin: 0; color: var(--pico-muted-color); }
+th { vertical-align: top; }
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
+  .work, .path li, .cans > div { animation: rise both linear; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  @keyframes rise { from { opacity: 0; translate: 0 3rem; } }
+} }
 
 #hero { height: 260vh; position: relative; padding: 0; }
 #hero + main { margin-top: -40vh; z-index: 1; }
@@ -28,7 +51,9 @@ th { width: 13rem; vertical-align: top; }
   #intro { width: 100%; padding: 4rem 1.5rem 0; justify-content: flex-start; }
   #intro p { font-size: 1.05rem; }
   section { padding-top: 3.5rem; }
-  th { width: 7.5rem; }
+  .work, .work:nth-of-type(even) { grid-template-columns: 1fr; gap: 1.25rem; margin: 2rem 0 3.5rem; } .work:nth-of-type(even) figure { order: 0; }
+  .path li { grid-template-columns: 1fr; gap: .3rem; }
+  .facts { gap: 1.25rem 2.5rem; }
 }
 /* No 3D, or the visitor asked for less motion: the top of the page stays still. */
 @media (prefers-reduced-motion: reduce) { #hero { height: auto; } #hero + main { margin-top: 0; } }
@@ -40,3 +65,4 @@ th { width: 13rem; vertical-align: top; }
 #try button { width: auto; margin: 0 .5rem 0 0; padding: .4rem .9rem; }
 @media (max-width: 800px) { #lab { grid-template-columns: 1fr; } #list td:last-child, #list th:last-child { display: none; } }
 @media print { #hero { height: auto; } #hero + main { margin-top: 0; } #stage { height: auto; } #stage canvas, #intro .actions, #bar, #jackos { display: none; } #intro { position: static; width: auto; } article { break-inside: avoid; } }
+.prompt + h2, .kicker + h3, .path h3, .cans h3 { margin-top: 0; }

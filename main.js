@@ -16,14 +16,21 @@ addEventListener("scroll", onScroll, { passive: true });
 function title(ctx, w, h, s) {
   ctx.fillStyle = DARK; ctx.fillRect(0, 0, w, h);
   ctx.globalAlpha = Math.max(0, 1 - Math.max(0, progress() - .55) * 4);
-  const lines = [["$ whoami", 44, "#8891a4"], ["Hugo", 170, AMBER], ["Marrassé", 170, AMBER], [tr("développeur backend", "backend developer"), 62, "#c2c7d0"]];
-  let left = still ? 1e3 : Math.max(0, s - .6) * 16, y = 210;
-  for (const [text, px, color] of lines) {
+  const lines = [[tr("Bonjour.", "Hello."), 176, AMBER, 250], [tr("Entrez, je vous", "Come in, I'll"), 70, "#c2c7d0", 400], [tr("montre mon travail.", "show you my work."), 70, "#c2c7d0", 490]];
+  let left = still ? 1e3 : Math.max(0, s - .6) * 18;
+  for (const [text, px, color, y] of lines) {
+    if (left <= 0) break;
     ctx.font = `600 ${px}px "IBM Plex Mono", monospace`; ctx.fillStyle = color;
     const shown = text.slice(0, left); ctx.fillText(shown, 90, y);
-    const typing = left < text.length, last = text === lines[3][0];
-    if ((typing || last) && left > 0 && (typing || still || s % 1.1 < .6)) ctx.fillRect(96 + ctx.measureText(shown).width, y - px * .75, px * .5, px * .9);
-    left -= text.length; if (left <= 0) break; y += px === 44 ? 210 : px === 170 && text === "Marrassé" ? 150 : 185;
+    if (left < text.length) ctx.fillRect(98 + ctx.measureText(shown).width, y - px * .75, px * .5, px * .9);
+    left -= text.length;
+  }
+  if (left > 0) {
+    const y = 800 + (still ? 0 : Math.sin(s * 3) * 14);
+    ctx.fillStyle = AMBER; ctx.font = '600 52px "IBM Plex Mono", monospace'; ctx.fillText(tr("Défilez", "Scroll"), 90, 800);
+    ctx.lineWidth = 9; ctx.strokeStyle = AMBER; ctx.lineCap = ctx.lineJoin = "round";
+    const x = 130 + ctx.measureText(tr("Défilez", "Scroll")).width;
+    ctx.beginPath(); ctx.moveTo(x + 20, y - 50); ctx.lineTo(x + 20, y + 4); ctx.moveTo(x, y - 16); ctx.lineTo(x + 20, y + 4); ctx.lineTo(x + 40, y - 16); ctx.stroke();
   }
   ctx.globalAlpha = 1;
 }
