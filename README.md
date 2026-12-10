@@ -16,3 +16,5 @@ python3 -m http.server      # then http://localhost:8000
 Third-party, vendored: [98.css](https://jdan.github.io/98.css/) and
 [pixelarticons](https://pixelarticons.com) (MIT), [v86](https://github.com/copy/v86) (BSD-2-Clause),
 SeaBIOS (LGPLv3).
+
+Before publishing, `./check-links.sh` lists the links to repositories that are still private.

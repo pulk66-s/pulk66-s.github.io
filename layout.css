@@ -4,7 +4,7 @@ html[lang=fr] [lang=en], html[lang=en] [lang=fr], [hidden] { display: none !impo
 html, body { height: 100%; margin: 0; overflow: hidden; background: teal; }
 #desktop, #start, #taskbar { zoom: 1.4; }             /* 98.css is drawn for 1998 screens */
 #desktop { position: fixed; inset: 0 0 32px; }
-#icons { display: grid; grid-auto-rows: 64px; width: 84px; padding: 8px; }
+#icons { display: grid; grid-auto-rows: 62px; width: 84px; padding: 8px; }
 .shortcut { color: white; text-align: center; text-decoration: none; }
 .ico { width: 32px; height: 32px; display: block; margin: 0 auto 2px; }
 #desktop > .window { position: absolute; display: flex; flex-direction: column; max-width: 100%; max-height: 100%; }
@@ -13,6 +13,9 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: teal; }
 .title-bar { touch-action: none; user-select: none; flex: none; }
 #w-accueil { left: 110px; top: 24px; width: 350px; }
 #w-projets { left: 300px; top: 70px; width: 590px; height: 400px; }
+#w-tous    { left: 130px; top: 20px; width: 720px; height: 440px; }
+#w-tous > .window-body { display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
+#list { flex: 1; min-height: 0; overflow: auto; }
 #w-jackos  { left: 200px; top: 10px; width: 600px; }
 #w-profil  { left: 230px; top: 60px; width: 480px; }
 #w-exemple { left: 260px; top: 30px; width: 520px; }
@@ -46,6 +49,8 @@ pre { overflow: auto; }
   #desktop > .window { inset: 0 !important; width: auto !important; height: auto !important; }
   #desktop > #w-accueil, #desktop > #w-contact { inset: auto 0 0 !important; }
   .split { grid-template-columns: 1fr; grid-template-rows: 130px minmax(0, 1fr); }
+  #list th:last-child, #list td:last-child { display: none; }
+  #list td { white-space: normal !important; }
   .field-row { flex-wrap: wrap; row-gap: 6px; }
   #tasks button:not(.active) { display: none; }
   [aria-label=Maximize], [aria-label=Restore] { display: none !important; }

@@ -72,7 +72,7 @@ function setLang(l) {
   $("#lang").setAttribute("aria-label", l === "fr" ? "Switch to English" : "Passer en français");
   document.title = tr("Hugo Marrassé, ingénieur backend et systèmes", "Hugo Marrassé, backend and systems engineer");
   try { localStorage.lang = l; } catch {}
-  tick(); describe();
+  tick(); describe(); filter();
 }
 $("#lang").onclick = () => setLang(root.lang === "fr" ? "en" : "fr");
 setInterval(tick, 5000);
@@ -80,6 +80,16 @@ for (const [k, label, url] of [["email", "E-mail", "mailto:"], ["linkedin", "Lin
   const li = document.createElement("li"), a = li.appendChild(document.createElement("a"));
   a.href = url + CONTACT[k]; a.textContent = `${label} : ${CONTACT[k]}`; $("#contacts").prepend(li);
 }
+
+// ---- Project list
+const plain = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+function filter() {
+  const words = plain($("#q").value).split(/\s+/), rows = $$("#list tbody tr");
+  rows.forEach(r => r.hidden = !words.every(w => plain(r.textContent).includes(w)));
+  const n = rows.filter(r => !r.hidden).length;
+  $("#found").textContent = tr(`${n} projet${n > 1 ? "s" : ""}`, `${n} project${n === 1 ? "" : "s"}`);
+}
+$("#q").oninput = filter;
 
 // ---- JackOS, in the v86 emulator. Disk images are gzipped: 2 MB for all of them.
 const GENS = {
