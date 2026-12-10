@@ -1,0 +1,52 @@
+/* Placement only. Every visual style (windows, buttons, tabs, trees, tables, bars)
+   comes from 98.css; teal is the stock Windows 98 desktop colour. */
+html[lang=fr] [lang=en], html[lang=en] [lang=fr], [hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; overflow: hidden; background: teal; }
+#desktop, #start, #taskbar { zoom: 1.4; }             /* 98.css is drawn for 1998 screens */
+#desktop { position: fixed; inset: 0 0 32px; }
+#icons { display: grid; grid-auto-rows: 64px; width: 84px; padding: 8px; }
+.shortcut { color: white; text-align: center; text-decoration: none; }
+.ico { width: 32px; height: 32px; display: block; margin: 0 auto 2px; }
+#desktop > .window { position: absolute; display: flex; flex-direction: column; max-width: 100%; max-height: 100%; }
+#desktop > .window > .window-body { flex: 1; min-height: 0; overflow: auto; }
+#desktop > .window > .status-bar { flex: none; }
+.title-bar { touch-action: none; user-select: none; flex: none; }
+#w-accueil { left: 110px; top: 24px; width: 350px; }
+#w-projets { left: 300px; top: 70px; width: 590px; height: 400px; }
+#w-jackos  { left: 200px; top: 10px; width: 600px; }
+#w-profil  { left: 230px; top: 60px; width: 480px; }
+#w-exemple { left: 260px; top: 30px; width: 520px; }
+#w-contact { left: 330px; top: 130px; width: 300px; }
+#desktop > .window.max { inset: 0 !important; width: auto; height: auto; }
+.split { display: grid; grid-template-columns: 175px minmax(0, 1fr); gap: 6px; height: 100%; }
+.split > * { overflow: auto; margin: 0; min-height: 0; }
+article { padding: 10px; }
+h4 { margin: 0; }
+article fieldset { margin: 10px 0; }
+td { white-space: normal !important; vertical-align: top; height: auto !important; padding: 4px 6px !important; }
+td:first-child { white-space: nowrap !important; }
+table { width: 100%; }
+.window-body p, article li { line-height: 1.45; }
+pre { overflow: auto; }
+#stage { height: 300px; display: flex; align-items: safe center; justify-content: safe center; background: black; color: silver; overflow: auto; }
+#screen > div { white-space: pre; font: 12px/12px monospace; }
+#stage:has(canvas[style*="none"]) { align-items: start; justify-content: start; padding: 6px; }
+#screen canvas, #screen img { max-width: 100%; max-height: 290px; height: auto !important; width: auto !important; }
+#cmd { flex: 1; min-width: 60px; }
+#taskbar { position: fixed; inset: auto 0 0; height: 32px; box-sizing: border-box; display: flex; gap: 4px; align-items: center; z-index: 99999; }
+#tasks { flex: 1; display: flex; gap: 3px; min-width: 0; overflow: hidden; }
+#tasks button { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#lang { min-width: 0; }
+#taskbar .status-bar { margin: 0; }
+#start { position: fixed; left: 2px; bottom: 32px; display: grid; z-index: 99999; }
+#start button { text-align: left; }
+@media (max-width: 800px) {
+  #desktop, #start, #taskbar { zoom: 1.25; }
+  #icons { grid-template-columns: repeat(3, 1fr); width: auto; }
+  #desktop > .window { inset: 0 !important; width: auto !important; height: auto !important; }
+  #desktop > #w-accueil, #desktop > #w-contact { inset: auto 0 0 !important; }
+  .split { grid-template-columns: 1fr; grid-template-rows: 130px minmax(0, 1fr); }
+  .field-row { flex-wrap: wrap; row-gap: 6px; }
+  #tasks button:not(.active) { display: none; }
+  [aria-label=Maximize], [aria-label=Restore] { display: none !important; }
+}
