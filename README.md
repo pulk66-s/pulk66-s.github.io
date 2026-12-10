@@ -15,9 +15,10 @@ python3 -m http.server      # then http://localhost:8000
 - `contact.js`: e-mail, LinkedIn, CV, what I am looking for. Empty values are not shown.
 - Text lives in the two HTML files. Each string appears twice, `lang="fr"` then `lang="en"`.
 - `app.js`: the desktop's windows, taskbar, language and emulator.
-- `layout.css`: the desktop's placement only. The look comes from 98.css there, Pico CSS on the plain page.
+- `layout.css`: the desktop's placement only. The look comes from 98.css there, Bulma on the plain page.
 
-Third-party, vendored: [Pico CSS](https://picocss.com), [98.css](https://jdan.github.io/98.css/) and
+Third-party, vendored: [Bulma](https://bulma.io),
+[Bootstrap Icons](https://icons.getbootstrap.com), [98.css](https://jdan.github.io/98.css/) and
 [pixelarticons](https://pixelarticons.com) (MIT), [v86](https://github.com/copy/v86) (BSD-2-Clause),
 SeaBIOS (LGPLv3).
 
