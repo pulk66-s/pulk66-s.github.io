@@ -1,6 +1,3 @@
-// À remplir : une ligne vide n'apparaît pas sur le site.
-const CONTACT = { email: "", linkedin: "" };
-
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement, small = matchMedia("(max-width: 800px)");
 const tr = (fr, en) => root.lang === "fr" ? fr : en;
