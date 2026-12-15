@@ -57,12 +57,8 @@ th { vertical-align: top; }
 }
 /* No 3D, or the visitor asked for less motion: the top of the page stays still. */
 @media (prefers-reduced-motion: reduce) { #hero { height: auto; } #hero + main { margin-top: 0; } }
-.flat #hero { height: auto; } .flat #hero + main { margin-top: 0; } .flat #stage canvas, .flat #jackos { display: none; }
+.flat #hero { height: auto; } .flat #hero + main { margin-top: 0; } .flat #stage canvas { display: none; }
 
-#lab { display: grid; grid-template-columns: 1.35fr 1fr; gap: 2rem; align-items: center; }
-#lab canvas { width: 100%; aspect-ratio: 1.05; border-radius: var(--pico-border-radius); }
-#vga { position: absolute; left: -9999px; }
-#try button { width: auto; margin: 0 .5rem 0 0; padding: .4rem .9rem; }
-@media (max-width: 800px) { #lab { grid-template-columns: 1fr; } #list td:last-child, #list th:last-child { display: none; } }
-@media print { #hero { height: auto; } #hero + main { margin-top: 0; } #stage { height: auto; } #stage canvas, #intro .actions, #bar, #jackos { display: none; } #intro { position: static; width: auto; } article { break-inside: avoid; } }
+@media (max-width: 800px) { #list td:last-child, #list th:last-child { display: none; } }
+@media print { #hero { height: auto; } #hero + main { margin-top: 0; } #stage { height: auto; } #stage canvas, #intro .actions, #bar { display: none; } #intro { position: static; width: auto; } article { break-inside: avoid; } }
 .prompt + h2, .kicker + h3, .path h3, .cans h3 { margin-top: 0; }
