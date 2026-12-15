@@ -62,3 +62,6 @@ th { vertical-align: top; }
 @media (max-width: 800px) { #list td:last-child, #list th:last-child { display: none; } }
 @media print { #hero { height: auto; } #hero + main { margin-top: 0; } #stage { height: auto; } #stage canvas, #intro .actions, #bar { display: none; } #intro { position: static; width: auto; } article { break-inside: avoid; } }
 .prompt + h2, .kicker + h3, .path h3, .cans h3 { margin-top: 0; }
+.where { color: var(--pico-muted-color); margin-bottom: .6rem !important; }
+.path ul { margin: .6rem 0 0; padding-left: 1.1rem; } .path ul li { list-style: square; display: list-item; border: 0; padding: .2rem 0; margin: 0; }
+.path ul li::marker { color: var(--pico-primary); }
