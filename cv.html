@@ -77,7 +77,8 @@ a{color:inherit;text-decoration:none}
 <h2>Projets</h2>
 <ul>
 <li>OnlyCase (2026) : plateforme grand public conçue, développée et exploitée seul. Tirages vérifiables, paiements, déploiement blue/green avec retour arrière, tests de bout en bout Playwright en CI, supervision, sauvegardes quotidiennes, migration du backend de TypeScript vers Rust.</li>
-<li>Bori (2024 - 2026) : jeu de cartes en ligne. Essentiel du backend TypeScript (729 commits), puis refonte en micro-services Rust : une trentaine de crates, un service par domaine, architecture en couches.</li>
+<li>Bori (2024 - 2026) : jeu de cartes en ligne. Backend TypeScript (729 commits), puis refonte complète en Rust portée seul (organisation GitHub BH-World, 1 200 commits en 2026) : monolithe modulaire d'une quarantaine de crates de domaine assemblées en un binaire Axum, injection de dépendances par traits, services génériques sur leur stockage, bus de notifications, stockage objet MinIO, règles de code numérotées appliquées en revue, déploiement continu avec retour arrière automatique.</li>
+<li>Helio (2024 - 2026) : jeu de rôle en ligne. Micro-services TypeScript et paiements, puis backend Rust d'une quarantaine de crates en architecture en couches (domaine, stockage, service, gateway). Bots Discord multi-locataires : un superviseur isolé pilote un conteneur Docker par bot via l'API Docker Engine, jetons chiffrés en base (AES-256-GCM, chiffrement par enveloppe).</li>
 <li>Service de paiement mutualisé (Rust, Stripe, PayPal) : achats, abonnements, stock ; webhooks signés, clés hachées, isolation des données par application.</li>
 <li>Skalable (2026) : outils internes d'une entreprise de formation. CRM, authentification unique (SSO), retour automatique à la version précédente en cas d'échec de déploiement.</li>
 <li>trust : langage déclaratif et compilateur qui génèrent des services Rust (API HTTP et gRPC, OAuth2, serveurs MCP, PostgreSQL avec migrations, S3), utilisé en production.</li>
@@ -99,8 +100,8 @@ a{color:inherit;text-decoration:none}
 <h2>Compétences techniques</h2>
 <div class="skills">
 <p>Langages : Rust, TypeScript, JavaScript, Python, Java, C, C++, SQL, Haskell</p>
-<p>Backend : Node.js, NestJS, API REST, gRPC, micro-services, OAuth2, Stripe, PayPal</p>
-<p>Données : PostgreSQL, Redis, S3, data science</p>
+<p>Backend : Axum, Tokio, Node.js, NestJS, API REST, gRPC, micro-services, monolithe modulaire, OAuth2, Stripe, PayPal</p>
+<p>Données : PostgreSQL, Redis, S3, MinIO, data science</p>
 <p>DevOps : Docker, GitHub Actions, CI/CD, nginx, Linux, administration système, AWS, Cloudflare</p>
 <p>Frontend : React, Next.js, React Native</p>
 <p>IA : LLM, agents IA, serveurs MCP</p>
