@@ -2,7 +2,7 @@
 const CONTACT = {
   email: "",
   linkedin: "",          // adresse complète
-  cv: "",                // par exemple "cv.pdf", posé à côté de ce fichier
+  cv: "cv.pdf",              // par exemple "cv.pdf", posé à côté de ce fichier
   recherche: ["", ""],   // ["CDI, développeur backend", "Permanent role, backend developer"]
   disponibilite: ["", ""],
 };

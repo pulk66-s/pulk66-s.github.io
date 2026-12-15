@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hugo Marrassé - CV - Développeur backend Rust / TypeScript</title>
+<meta name="author" content="Hugo Marrassé">
+<style>
+@font-face{font-family:"IBM Plex Sans";font-weight:400;src:url(vendor/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;src:url(vendor/fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
+@page{size:A4;margin:13mm 15mm}
+*{box-sizing:border-box}
+body{font-family:"IBM Plex Sans",Arial,Helvetica,sans-serif;font-size:9.6pt;line-height:1.38;color:#111;margin:0 auto;max-width:190mm;padding:12mm 0;font-variant-ligatures:none;-webkit-print-color-adjust:exact}
+@media print{body{padding:0}}
+h1{font-size:20pt;margin:0;font-weight:600}
+.title{font-size:11.5pt;margin:1mm 0 1.5mm;font-weight:600;color:#7a4a00}
+.contact{margin:0}
+h2{break-after:avoid;font-size:10.5pt;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid #999;margin:4.5mm 0 2mm;padding-bottom:.6mm;font-weight:600}
+h3{break-after:avoid;font-size:10pt;margin:2.6mm 0 .4mm;font-weight:600}
+.meta{margin:0 0 .8mm;color:#333}
+p{margin:0 0 1mm}
+ul{break-inside:avoid;margin:.6mm 0 0;padding-left:4.5mm}
+li{margin:0 0 .5mm}
+a{color:inherit;text-decoration:none}
+.skills p{margin:0 0 .8mm}
+</style>
+</head>
+<body>
+<h1>Hugo Marrassé</h1>
+<p class="title">Développeur backend - Rust, TypeScript, PostgreSQL</p>
+<p class="contact">Montpellier, France | Portfolio : https://pulk66-s.github.io | GitHub : https://github.com/pulk66-s</p>
+
+<h2>Profil</h2>
+<p>Ingénieur logiciel diplômé d'Epitech (bac+5) et d'un MSc Advanced Computer Science (Université du Kent, Royaume-Uni). Conception, développement et exploitation de backends en production : architecture micro-services en Rust, API REST et gRPC, paiements, CI/CD, déploiement sans interruption. Management d'équipes d'étudiants encadrants et intégration de LLM et d'agents IA dans des processus métier.</p>
+
+<h2>Expérience professionnelle</h2>
+
+<h3>Accompagnateur pédagogique - Epitech, Montpellier</h3>
+<p class="meta">03/2025 - aujourd'hui | Temps plein</p>
+<ul>
+<li>Management d'une équipe de 11 à 16 étudiants encadrants : recrutement, montée en compétences, répartition des sessions.</li>
+<li>Construction du programme annuel du Coding Club : 15 modules, planification, coordination entre campus, sessions à distance avec le campus de Dubaï.</li>
+<li>Stage de seconde (éditions 2025 et 2026) : encadrement de promotions de lycéens, coordination de l'équipe pédagogique et des encadrants.</li>
+<li>Suivi individuel des étudiants de première année : entretiens, indicateurs de décrochage, plans d'action ; jurys de projets de fin d'études.</li>
+<li>Développement d'une plateforme interne de pilotage pédagogique (TypeScript, NestJS, React) : planning, détection des conflits d'emploi du temps, suivi de l'activité GitHub, alertes de décrochage, intégration par API de l'intranet et de Microsoft 365.</li>
+<li>Évaluation des soutenances assistée par IA : pré-analyse par LLM et remontée automatique des notes sur l'intranet.</li>
+<li>Plateforme d'examens de programmation en sept langages : exécution isolée du code (sans réseau ni droits), tests cachés, sessions enregistrées (AWS, Cloudflare).</li>
+<li>Veille technique : préparation d'une émission tech en direct (La Matinale Epitech), sélection et synthèse de l'actualité du numérique.</li>
+</ul>
+
+<h3>Développeur backend principal - Projets indépendants</h3>
+<p class="meta">2024 - aujourd'hui | Projets indépendants, en production</p>
+<ul>
+<li>OnlyCase (2026) : plateforme grand public conçue, développée et exploitée seul. Tirages vérifiables, paiements, déploiement blue/green avec retour arrière, tests de bout en bout Playwright en CI, supervision, sauvegardes quotidiennes, migration progressive du backend de TypeScript vers Rust.</li>
+<li>Bori (2024 - 2026) : jeu de cartes en ligne. Auteur de l'essentiel du backend TypeScript (729 commits), puis refonte en micro-services Rust : une trentaine de crates, un service par domaine, architecture en couches.</li>
+<li>Service de paiement mutualisé (Rust, Stripe, PayPal) : achats, abonnements, stock ; webhooks signés, clés hachées, isolation des données par application.</li>
+<li>Skalable (2026) : outils internes d'une entreprise de formation. CRM, authentification unique (SSO), retour automatique à la version précédente en cas d'échec de déploiement.</li>
+<li>Helio (2024 - 2026) : jeu de rôle en ligne. Boutique et paiements en TypeScript, puis nouveau backend en Rust derrière une API unique.</li>
+<li>trust : langage déclaratif et compilateur qui génèrent des services Rust (API HTTP et gRPC, OAuth2, serveurs MCP, PostgreSQL avec migrations, S3), utilisé en production.</li>
+</ul>
+
+<h3>Animateur du Coding Club et développeur du projet TacOS - Epitech, Montpellier</h3>
+<p class="meta">2022 - 2023 | Pendant les études</p>
+<ul>
+<li>Conception et animation d'ateliers de programmation pour lycéens (JavaScript, développement web).</li>
+<li>TacOS : système d'exploitation pédagogique en C et assembleur x86, développé en équipe (110 des 133 commits) ; compilation croisée dans Docker, exécution dans QEMU.</li>
+</ul>
+
+<h2>Formation</h2>
+<h3>MSc Advanced Computer Science - Université du Kent, Canterbury (Royaume-Uni)</h3>
+<p class="meta">2023 - 2024 | Cursus en anglais</p>
+<ul>
+<li>Programmation fonctionnelle (Haskell), sécurité informatique, informatique quantique.</li>
+<li>Mémoire : base de données utilisant l'algorithme quantique de Grover, testée sur des processeurs quantiques IBM.</li>
+</ul>
+<h3>Programme Grande École (bac+5) - Epitech, Montpellier</h3>
+<p class="meta">2020 - 2025</p>
+<ul>
+<li>Formation par projets : C, C++, systèmes Unix, réseau, programmation fonctionnelle, développement web.</li>
+<li>Projet de fin d'études Hannah (traduction de texte en langue des signes) : service de traduction développé en Rust.</li>
+</ul>
+
+<h2>Compétences techniques</h2>
+<div class="skills">
+<p>Langages : Rust, TypeScript, JavaScript, Python, C, C++, SQL, Haskell</p>
+<p>Backend : Node.js, NestJS, API REST, gRPC, micro-services, OAuth2, Stripe, PayPal</p>
+<p>Données : PostgreSQL, Redis, S3</p>
+<p>DevOps : Docker, GitHub Actions, CI/CD, nginx, Linux, AWS, Cloudflare, déploiement blue/green</p>
+<p>Frontend : React, Next.js, React Native</p>
+<p>IA : LLM, agents IA, serveurs MCP, TensorFlow.js</p>
+<p>Méthodes : tests automatisés, Playwright, Git, revue de code</p>
+</div>
+
+<h2>Compétences managériales</h2>
+<p>Management d'équipe, encadrement et formation, pilotage de projets, animation d'ateliers, veille technologique.</p>
+
+<h2>Langues</h2>
+<p>Français : langue maternelle | Anglais : courant (master effectué au Royaume-Uni)</p>
+</body>
+</html>
