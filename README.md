@@ -11,6 +11,7 @@ python3 -m http.server      # then http://localhost:8000
 
 - `index.html`: the main page, for anyone. `projets.html`: every project, for developers.
   Each string appears twice, `lang="fr"` then `lang="en"`.
+- `blog/`: articles in Markdown, turned into pages by `python3 blog/build.py` (see `blog/README.md`).
 - `contact.js`: e-mail, LinkedIn, CV, what I am looking for. Empty values are not shown.
 - `img/`: screenshots of public pages and of the workshop.
 - `computer.js`: the 3D desk and computer. `main.js`: camera and screen contents.
